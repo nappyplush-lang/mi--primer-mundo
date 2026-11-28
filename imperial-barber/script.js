@@ -69,13 +69,19 @@ const CONFIG = {
     { categoria: "Individuales", nombre: "Mascarilla", precio: 15000,
       descripcion: "Una mascarilla a elección" },
 
-    // --- Mujeres (precios por definir: con 0 se muestra "Consultar") ---
-    { categoria: "Mujeres", nombre: "Blower", precio: 0 },
-    { categoria: "Mujeres", nombre: "Planchado", precio: 0 },
-    { categoria: "Mujeres", nombre: "Terapias capilares", precio: 0,
-      descripcion: "Repolarización, hidratación o reconstrucción" },
-    { categoria: "Mujeres", nombre: "Corte de dama", precio: 0,
+    // --- Mujeres (con precio 0 se muestra "Consultar") ---
+    { categoria: "Mujeres", nombre: "Corte de dama", precio: 25000,
       descripcion: "En V, recto u ovalado" },
+    { categoria: "Mujeres", nombre: "Blower", precio: 30000 },
+    { categoria: "Mujeres", nombre: "Planchado", precio: 30000 },
+    // Terapias capilares: hidratación, repolarización o reconstrucción cuestan lo mismo;
+    // el precio depende del largo del cabello. El tipo de terapia se acuerda en la cita.
+    { categoria: "Mujeres", nombre: "Terapia capilar · cabello corto", precio: 60000,
+      descripcion: "Hidratación, repolarización o reconstrucción" },
+    { categoria: "Mujeres", nombre: "Terapia capilar · cabello medio", precio: 70000,
+      descripcion: "Hidratación, repolarización o reconstrucción" },
+    { categoria: "Mujeres", nombre: "Terapia capilar · cabello largo", precio: 90000,
+      descripcion: "Hidratación, repolarización o reconstrucción" },
   ],
 
   // Horario: cada hora desde horaInicio hasta horaFin (formato 24 h).
