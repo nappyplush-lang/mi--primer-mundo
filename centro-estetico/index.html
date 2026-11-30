@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumina Centro Estético</title>
+<meta name="description" content="Centro estético: cuidado facial, uñas, cabello y tratamientos de belleza. Agenda tu cita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf3ec; --cream-2:#fdf9f5; --sand:#ecd5c0; --tan:#c08a5e; --tan-d:#a8724a;
+  --ink:#1f1a17; --muted:#6b5f57; --line:#e8d6c6;
+  --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream-2);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1}
+.eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tan);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--tan);color:#fff;padding:15px 30px;border-radius:999px;font-weight:600;font-size:.95rem;border:0;cursor:pointer;transition:.25s;font-family:inherit}
+.btn:hover{background:var(--tan-d);transform:translateY(-2px);box-shadow:0 10px 24px rgba(192,138,94,.35)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--tan)}
+.btn.ghost:hover{background:var(--tan);color:#fff}
+
+/* image placeholder: se ve elegante aunque falte la imagen */
+.ph{position:relative;background:linear-gradient(135deg,#ecd5c0,#d9b697);overflow:hidden}
+.ph::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;text-align:center;padding:10px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(253,249,245,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:var(--serif);font-size:1.7rem;letter-spacing:.04em}
+.logo small{display:block;font-family:var(--sans);font-size:.55rem;letter-spacing:.3em;color:var(--muted);margin-top:-4px}
+nav ul{display:flex;gap:34px;list-style:none;font-size:.92rem;font-weight:500}
+nav a{position:relative;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--tan);transition:.25s}
+nav a:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--ink)}
+
+/* HERO */
+.hero{background:linear-gradient(120deg,var(--cream) 0%,#f6e6d8 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:640px}
+.hero h1{font-size:clamp(2.8rem,6vw,4.8rem);margin-bottom:22px}
+.hero h1 em{color:var(--tan);font-style:normal}
+.hero .rule{width:60px;height:1px;background:var(--tan);margin:0 0 22px}
+.hero p{max-width:420px;color:var(--muted);margin-bottom:32px;font-size:1.05rem}
+.hero-img{position:relative;height:600px;align-self:end}
+.arch{position:absolute;inset:40px 0 0 40px;border-radius:999px 999px 0 0;overflow:hidden}
+.hero-img::before{content:"";position:absolute;inset:20px 20px 0 20px;border:1px solid var(--tan);border-radius:999px 999px 0 0;opacity:.5}
+.badge{position:absolute;left:-10px;bottom:70px;z-index:3;background:#fff;border-radius:16px;padding:14px 20px;box-shadow:0 18px 40px rgba(80,50,30,.15);font-size:.85rem}
+.badge b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--tan)}
+
+/* ABOUT */
+section{padding:96px 0}
+.about{background:var(--cream)}
+.about .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.about-img{height:560px;border-radius:999px 999px 20px 20px}
+.about h2{font-size:clamp(2rem,4vw,3rem);margin:10px 0 18px}
+.about p.lead{color:var(--muted);margin-bottom:34px;max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:34px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.stat .num{font-family:var(--serif);font-size:2.8rem;color:var(--tan);line-height:1}
+.stat span.l{display:block;margin-top:6px;font-size:.88rem;color:var(--muted)}
+
+/* SERVICES */
+.title{text-align:center;margin-bottom:56px}
+.title h2{font-size:clamp(2rem,4vw,3rem);margin-top:8px}
+.title .orn{width:90px;height:1px;background:var(--tan);margin:18px auto 0;position:relative}
+.title .orn::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:var(--tan);transform:translateX(-50%) rotate(45deg)}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.card{text-align:center;transition:.3s}
+.card:hover{transform:translateY(-8px)}
+.card .ph{aspect-ratio:1;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(120,80,50,.12);margin-bottom:22px}
+.card h3{font-size:1.35rem;margin-bottom:6px}
+.card p{font-size:.92rem;color:var(--muted);max-width:210px;margin:0 auto}
+
+/* BEFORE / AFTER */
+.ba{background:var(--cream)}
+.ba-box{position:relative;max-width:760px;margin:0 auto;aspect-ratio:4/3;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(100,60,30,.18);user-select:none;touch-action:pan-y}
+.ba-box .ph{position:absolute;inset:0}
+.ba-after{clip-path:inset(0 0 0 50%)}
+.ba-tag{position:absolute;top:18px;z-index:4;background:rgba(31,26,23,.7);color:#fff;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.ba-tag.l{left:18px}.ba-tag.r{right:18px;background:var(--tan)}
+.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;z-index:5;transform:translateX(-50%);pointer-events:none}
+.ba-handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:var(--tan);display:grid;place-items:center;font-size:1.2rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6}
+.ba-note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:18px}
+
+/* CONTACT */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact h2{font-size:clamp(2rem,4vw,3rem);margin:8px 0 20px}
+.info{list-style:none;display:grid;gap:18px;margin:26px 0}
+.info li{display:flex;gap:14px;align-items:flex-start}
+.info i{font-style:normal;width:42px;height:42px;flex:none;border-radius:50%;background:var(--cream);border:1px solid var(--line);display:grid;place-items:center}
+.info b{display:block;font-size:.95rem}.info span{color:var(--muted);font-size:.92rem}
+.map{height:210px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;border:0}
+form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 24px 50px rgba(120,80,50,.1)}
+form h3{font-size:1.6rem;margin-bottom:4px}
+form > p{color:var(--muted);font-size:.9rem;margin-bottom:22px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:.8rem;font-weight:600;margin:14px 0 6px;color:var(--muted)}
+input,select,textarea{width:100%;font-family:inherit;font-size:.95rem;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--cream-2);color:var(--ink);transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--tan);box-shadow:0 0 0 3px rgba(192,138,94,.18)}
+form .btn{width:100%;justify-content:center;margin-top:22px}
+.ok{display:none;margin-top:14px;text-align:center;color:var(--tan-d);font-size:.9rem}
+
+/* FOOTER */
+footer{background:var(--ink);color:#d9cdc3;padding:40px 0;text-align:center;font-size:.85rem}
+footer .logo{color:#fff;margin-bottom:8px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);font-size:1.6rem;transition:.25s}
+.wa:hover{transform:scale(1.08)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .hero .wrap{padding-top:40px;min-height:0}
+  .hero-img{height:440px}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .about-img{height:440px}
+  section{padding:68px 0}
+  nav ul{position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream-2);border-bottom:1px solid var(--line);display:none}
+  nav ul.open{display:flex}
+  nav li a{display:block;padding:16px 20px}
+  .menu-btn{display:block}
+  .nav .btn.cta{display:none}
+}
+@media(max-width:520px){.services{gap:18px}.row{grid-template-columns:1fr}.stat .num{font-size:2.2rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo">LUMINA<small>CENTRO ESTÉTICO</small></a>
+    <nav>
+      <ul id="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#cita">Contacto</a></li>
+      </ul>
+    </nav>
+    <a href="#cita" class="btn cta" style="padding:11px 22px">Agendar cita</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio" style="padding:0">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow" style="margin-bottom:18px">Centro estético</p>
+      <h1>Revela tu<br>belleza <em>natural.</em></h1>
+      <div class="rule"></div>
+      <p>Cuidado profesional que realza tu belleza y te da confianza cada día.</p>
+      <a href="#cita" class="btn">Agendar cita →</a>
+    </div>
+    <div class="hero-img rv">
+      <div class="arch ph" data-label="images/hero.jpg"><img src="images/hero.jpg" alt="Mujer con piel radiante" onerror="this.remove()"></div>
+      <div class="badge"><b>4.9 ★</b>Valoración de clientas</div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="about" id="nosotros">
+  <div class="wrap">
+    <div class="about-img ph rv" data-label="images/about.jpg"><img src="images/about.jpg" alt="Tratamiento facial en el centro" onerror="this.remove()"></div>
+    <div class="rv">
+      <p class="eyebrow">Quiénes somos</p>
+      <h2>Bienvenida a Lumina Centro Estético</h2>
+      <p class="lead">Creemos que la belleza es más que la piel. Nuestra misión es ayudarte a verte bien, sentirte increíble y ser tu versión más segura.</p>
+      <div class="stats">
+        <div class="stat"><div class="num"><span class="count" data-to="8">0</span></div><span class="l">Años de experiencia</span></div>
+        <div class="stat"><div class="num">+<span class="count" data-to="5000">0</span></div><span class="l">Clientas que nos conocen</span></div>
+        <div class="stat"><div class="num">+<span class="count" data-to="12000">0</span></div><span class="l">Tratamientos realizados</span></div>
+        <div class="stat"><div class="num"><span class="count" data-to="98">0</span>%</div><span class="l">Clientas satisfechas</span></div>
+      </div>
+      <a href="#servicios" class="btn ghost">Ver servicios →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="title rv"><p class="eyebrow">Lo que hacemos</p><h2>Nuestros servicios</h2><div class="orn"></div></div>
+    <div class="services">
+      <article class="card rv"><div class="ph" data-label="Cabello"><img src="images/servicio-cabello.jpg" alt="Peinado y color" onerror="this.remove()"></div><h3>Cabello</h3><p>Cortes, color y peinados a tu medida.</p></article>
+      <article class="card rv"><div class="ph" data-label="Uñas"><img src="images/servicio-unas.jpg" alt="Manicure" onerror="this.remove()"></div><h3>Uñas</h3><p>Manicure, pedicure y nail art.</p></article>
+      <article class="card rv"><div class="ph" data-label="Facial"><img src="images/servicio-facial.jpg" alt="Limpieza facial" onerror="this.remove()"></div><h3>Tratamientos faciales</h3><p>Limpieza, hidratación y rejuvenecimiento.</p></article>
+      <article class="card rv"><div class="ph" data-label="Belleza"><img src="images/servicio-belleza.jpg" alt="Depilación y cejas" onerror="this.remove()"></div><h3>Cejas y depilación</h3><p>Diseño de cejas, pestañas y más.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES Y DESPUES -->
+<section class="ba" id="resultados">
+  <div class="wrap">
+    <div class="title rv"><p class="eyebrow">Resultados reales</p><h2>Antes y después</h2><div class="orn"></div></div>
+    <div class="ba-box rv" id="ba">
+      <div class="ph" data-label="Antes"><img src="images/antes.jpg" alt="Antes del tratamiento" onerror="this.remove()"></div>
+      <div class="ph ba-after" id="baAfter" data-label="Después"><img src="images/despues.jpg" alt="Después del tratamiento" onerror="this.remove()"></div>
+      <span class="ba-tag l">Antes</span><span class="ba-tag r">Después</span>
+      <div class="ba-handle" id="baHandle"></div>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Comparar antes y después">
+    </div>
+    <p class="ba-note">Desliza para ver la diferencia. Los resultados varían según cada persona.</p>
+  </div>
+</section>
+
+<!-- CITA -->
+<section class="contact" id="cita">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Visítanos</p>
+      <h2>Agenda tu cita</h2>
+      <p style="color:var(--muted)">Déjanos tus datos y te confirmamos por WhatsApp.</p>
+      <ul class="info">
+        <li><i>📍</i><div><b>Dirección</b><span>Av. Principal 123, Tu Ciudad</span></div></li>
+        <li><i>📞</i><div><b>Teléfono</b><span>+51 999 999 999</span></div></li>
+        <li><i>🕘</i><div><b>Horario</b><span>Lun a Sáb: 9:00 am – 7:00 pm</span></div></li>
+      </ul>
+      <div class="map"><iframe loading="lazy" title="Mapa" src="https://www.openstreetmap.org/export/embed.html?bbox=-77.06%2C-12.08%2C-77.02%2C-12.05&layer=mapnik"></iframe></div>
+    </div>
+    <form id="citaForm" class="rv">
+      <h3>Reserva tu momento</h3>
+      <p>Respondemos en minutos.</p>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" required placeholder="Tu nombre">
+      <label for="tel">Teléfono</label>
+      <input id="tel" type="tel" required placeholder="+51 ...">
+      <label for="serv">Servicio</label>
+      <select id="serv" required>
+        <option value="">Elige un servicio</option>
+        <option>Cabello</option><option>Uñas</option><option>Tratamiento facial</option><option>Cejas y depilación</option>
+      </select>
+      <div class="row">
+        <div><label for="fecha">Fecha</label><input id="fecha" type="date" required></div>
+        <div><label for="hora">Hora</label><input id="hora" type="time" required></div>
+      </div>
+      <button class="btn" type="submit">Solicitar cita por WhatsApp →</button>
+      <p class="ok" id="ok">Abriendo WhatsApp…</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">LUMINA</div>
+  <p>© 2026 Lumina Centro Estético. Todos los derechos reservados.</p>
+</footer>
+<a class="wa" id="waFloat" href="#" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
+
+<script>
+/* ====== EDITA AQUÍ ====== */
+const WHATSAPP = "51999999999";   // número con código de país, sin + ni espacios
+const NEGOCIO  = "Lumina Centro Estético";
+/* ======================== */
+
+// menú móvil
+const menu=document.getElementById('menu');
+document.getElementById('menuBtn').onclick=()=>menu.classList.toggle('open');
+menu.addEventListener('click',()=>menu.classList.remove('open'));
+
+// aparecer al hacer scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// contadores que suben al hacer scroll
+const fmt=n=>n.toLocaleString('es-PE');
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; co.unobserve(e.target);
+  const el=e.target,to=+el.dataset.to,dur=1800,t0=performance.now();
+  const step=t=>{const p=Math.min((t-t0)/dur,1),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=fmt(v);if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}),{threshold:.6});
+document.querySelectorAll('.count').forEach(el=>co.observe(el));
+
+// antes / después
+const r=document.getElementById('baRange'),a=document.getElementById('baAfter'),h=document.getElementById('baHandle');
+const setBA=v=>{a.style.clipPath=`inset(0 0 0 ${v}%)`;h.style.left=v+'%'};
+r.addEventListener('input',()=>setBA(r.value));
+
+// formulario -> WhatsApp
+const f=document.getElementById('citaForm');
+f.fecha.min=new Date().toISOString().split('T')[0];
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const msg=`Hola ${NEGOCIO}, quiero agendar una cita.%0A`+
+    `Nombre: ${encodeURIComponent(f.nombre.value)}%0A`+
+    `Teléfono: ${encodeURIComponent(f.tel.value)}%0A`+
+    `Servicio: ${encodeURIComponent(f.serv.value)}%0A`+
+    `Fecha: ${f.fecha.value} a las ${f.hora.value}`;
+  document.getElementById('ok').style.display='block';
+  window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,'_blank');
+});
+document.getElementById('waFloat').href=`https://wa.me/${WHATSAPP}`;
+</script>
+</body>
+</html>
